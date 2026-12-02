@@ -15,14 +15,13 @@ ref = "develop"
 compiler-inputs = ["cxx-compiler"]
 options = "eckit-geo"
 
-# A pure-Python upstream, built on the GitHub runner rather than in this container.
+# A pure-Python upstream, built as Release.
 [[deps]]
 repo = "ecmwf/findlibs"
 package = "findlibs"
 ref = "develop"
 compiler-inputs = []
 python-version-input = "python-version"
-platform-input = "python-platform"
 build-type-input = "python-build-type"
 
 [matrix.test]
@@ -37,7 +36,6 @@ platform = "ubuntu-24.04"
 cxx-compiler = "g++-13"
 c-compiler = "gcc-13"
 build-type = "RelWithDebInfo"
-python-platform = "gh-ubuntu-26.04"
 python-build-type = "Release"
 
 [[matrix.test.include]]
