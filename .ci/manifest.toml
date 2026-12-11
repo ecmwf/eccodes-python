@@ -60,3 +60,7 @@ ref = "master"
 [[trigger-downstream]]
 repo = "ecmwf/pdbufr"
 ref = "develop"
+
+[[trigger-downstream]]
+repo = "ecmwf/fdb"
+ref = "develop"
