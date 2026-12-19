@@ -1,7 +1,7 @@
 
 
 =======
-CF-GRIB
+ECCODES-PYTHON
 =======
 
 :Version: |release|
@@ -26,8 +26,18 @@ Limitations:
 
 - Microsoft Windows support is untested.
 
+API Reference
+=============
 
 .. toctree::
     :maxdepth: 2
     :caption: Table of Contents
 
+    eccodes
+    gribapi
+
+Indices and tables
+==================
+* :ref:`genindex`
+* :ref:`modindex`
+* :ref:`search`
