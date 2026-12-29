@@ -54,6 +54,10 @@ python-version = "3.14"
 python-version = "3.15"
 
 [[trigger-downstream]]
+repo = "ecmwf/grib-check"
+ref = "develop"
+
+[[trigger-downstream]]
 repo = "ecmwf/cfgrib"
 ref = "master"
 
