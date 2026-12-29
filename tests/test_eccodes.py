@@ -16,9 +16,12 @@ Tests of the ecCodes Python3 bindings
 import math
 import os.path
 import sys
+from importlib.metadata import requires
+from pathlib import Path
 
 import numpy as np
 import pytest
+from packaging.requirements import Requirement
 
 import eccodes
 
@@ -83,6 +86,20 @@ def test_version_info():
     vinfo = eccodes.codes_get_version_info()
     print("ecCodes version information: ", vinfo)
     assert len(vinfo) == 2
+
+
+def test_windows_wheel_eccodeslib_marker():
+    if not Path(eccodes.__file__).with_name("eccodes.dll").is_file():
+        pytest.skip("Requires the bundled Windows wheel")
+
+    requirements = [Requirement(r) for r in requires("eccodes") or ()]
+    runtime = [r for r in requirements if r.name == "eccodeslib"]
+    assert len(runtime) == 1
+    marker = runtime[0].marker
+    assert marker is not None
+    assert marker.evaluate({"platform_system": "Linux", "sys_platform": "linux"})
+    assert marker.evaluate({"platform_system": "Darwin", "sys_platform": "darwin"})
+    assert not marker.evaluate({"platform_system": "Windows", "sys_platform": "win32"})
 
 
 def test_codes_get_features():
